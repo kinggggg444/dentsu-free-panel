@@ -138,3 +138,27 @@ footer {
         height: 62px;
     }
 }
+/* --- DASHBOARD DENTSU - AJOUT --- */
+.hidden{display:none!important}
+.dash-card{background:#ffffff;width:100%;max-width:750px;padding:30px 28px;border-radius:13px;box-shadow:0 12px 35px rgba(0,0,0,.15)}
+.dash-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;flex-wrap:wrap;gap:10px}
+.dash-top h2{color:#1e293b;font-size:22px;font-weight:400}
+.dash-top span{color:#475569;font-size:14px}
+.logout-btn{width:auto!important;height:38px!important;padding:0 16px!important;font-size:14px!important;background:#64748b!important}
+.server-box{border:2px solid #e2e8f0;border-radius:10px;padding:16px;margin-bottom:16px}
+.server-head{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
+.server-head b{color:#1e293b;font-size:17px}
+.badge{padding:5px 10px;border-radius:20px;font-size:12px;font-weight:700}
+.badge.on{background:#dcfce7;color:#16a34a}
+.badge.off{background:#fee2e2;color:#dc2626}
+.server-head small{color:#64748b;display:block;margin-top:4px}
+.controls{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+.controls button{height:42px!important;font-size:14px!important;flex:1;min-width:90px}
+.btn-start{background:#16a34a!important}
+.btn-stop{background:#dc2626!important}
+.btn-restart{background:#f59e0b!important}
+.btn-console{background:#334155!important}
+.console{display:none;margin-top:14px;background:#0f172a;border-radius:8px;padding:14px;color:#86efac;font-family:monospace;font-size:13px;line-height:1.6;min-height:140px;white-space:pre-wrap;overflow:auto}
+.console-input{display:none;margin-top:8px;display:flex;gap:8px}
+.console-input input{height:42px!important;flex:1}
+.console-input button{width:80px!important;height:42px!important}

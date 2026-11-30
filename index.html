@@ -1,139 +1,142 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dentsu Panel - Login</title>
-    <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dentsu Panel - Login</title>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-    <h1 class="page-title">Login to Continue</h1>
+<h1 class="page-title" id="pageTitle">Login to Continue</h1>
 
-    <main class="login-card">
+<!-- LOGIN - TON CODE D'ORIGINE, JE N'AI RIEN TOUCHÉ -->
+<main class="login-card" id="loginCard">
+<div class="bird">
+<svg viewBox="0 0 220 230" xmlns="http://www.w3.org/2000/svg">
+<path d="M48 112 Q35 85 65 77 Q85 68 110 76 Q140 65 160 80 Q190 95 173 132 L160 190 L140 174 L125 210 L110 185 L95 210 L80 174 L60 190 Z" fill="#a85d24"/>
+<path d="M78 116 Q110 92 142 116 L132 180 Q110 194 88 180 Z" fill="#c47a3d"/>
+<path d="M48 112 Q15 120 32 174 L63 153 Z" fill="#874719"/>
+<path d="M172 112 Q205 120 188 174 L157 153 Z" fill="#874719"/>
+<path d="M70 84 Q57 48 90 35 Q110 8 130 35 Q163 50 150 91 Q139 112 110 114 Q80 110 70 84" fill="#b96a2d"/>
+<ellipse cx="91" cy="73" rx="12" ry="16" fill="white"/><ellipse cx="129" cy="73" rx="12" ry="16" fill="white"/>
+<circle cx="94" cy="76" r="5" fill="#18212a"/><circle cx="126" cy="76" r="5" fill="#18212a"/>
+<path d="M99 91 L121 91 L110 107 Z" fill="#e6a43d"/>
+<path d="M64 78 Q58 20 110 20 Q162 20 156 78" fill="none" stroke="#20252a" stroke-width="9"/>
+<rect x="57" y="59" width="17" height="42" rx="6" fill="#252a30"/><rect x="146" y="59" width="17" height="42" rx="6" fill="#252a30"/>
+<path d="M65 94 Q55 125 91 127" fill="none" stroke="#252a30" stroke-width="4"/><circle cx="94" cy="127" r="4" fill="#252a30"/>
+<path d="M91 194 L85 214 L75 220 M85 214 L97 220 M129 194 L135 214 L145 220 M135 214 L123 220" fill="none" stroke="#a85d24" stroke-width="7" stroke-linecap="round"/>
+</svg>
+</div>
+<form id="loginForm">
+<div class="error-message" id="error">Password incorrect. Please try again.</div>
+<div class="form-group"><label for="username">USERNAME OR EMAIL</label><input type="text" id="username" autocomplete="username" required></div>
+<div class="form-group"><label for="password">PASSWORD</label><input type="password" id="password" autocomplete="current-password" required></div>
+<button type="submit">LOGIN</button>
+</form>
+<a href="#" class="forgot" id="forgot">FORGOT PASSWORD?</a>
+</main>
 
-        <!-- Mascotte oiseau -->
-        <div class="bird">
-            <svg viewBox="0 0 220 230" xmlns="http://www.w3.org/2000/svg">
-                <!-- Corps -->
-                <path d="M48 112 Q35 85 65 77 Q85 68 110 76
-                Q140 65 160 80 Q190 95 173 132
-                L160 190 L140 174 L125 210 L110 185
-                L95 210 L80 174 L60 190 Z"
-                fill="#a85d24"/>
+<!-- DASHBOARD - NOUVEAU, CACHÉ AU DÉBUT -->
+<main class="dash-card hidden" id="dashCard">
+<div class="dash-top">
+<div><h2>Welcome back, dentsu 🦕</h2><span>Your Servers - Dentsu Free Panel</span></div>
+<button class="logout-btn" onclick="logout()">Logout</button>
+</div>
 
-                <!-- Ventre -->
-                <path d="M78 116 Q110 92 142 116
-                L132 180 Q110 194 88 180 Z"
-                fill="#c47a3d"/>
+<div class="server-box">
+<div class="server-head"><div><b>Dentsu Survival</b><small>Minecraft 1.21 - Paper | 4GB RAM | FR-Paris-01</small></div><span class="badge on" id="badge1">● ONLINE</span></div>
+<div class="controls">
+<button class="btn-start" onclick="startServer(1)">▶ START</button>
+<button class="btn-stop" onclick="stopServer(1)">■ STOP</button>
+<button class="btn-restart" onclick="restartServer(1)">↻ RESTART</button>
+<button class="btn-console" onclick="toggleConsole(1)">⌨ CONSOLE</button>
+</div>
+<div class="console" id="console1">[Dentsu] Server started successfully...\n[Dentsu] Done (3.2s)! For help, type "help"</div>
+<div class="console-input" id="input1"><input type="text" placeholder="Type a command... e.g. say hello" onkeydown="if(event.key==='Enter') sendCmd(1,this)"><button onclick="sendCmd(1,this.previousElementSibling)">Send</button></div>
+</div>
 
-                <!-- Ailes -->
-                <path d="M48 112 Q15 120 32 174 L63 153 Z"
-                fill="#874719"/>
-                <path d="M172 112 Q205 120 188 174 L157 153 Z"
-                fill="#874719"/>
+<div class="server-box">
+<div class="server-head"><div><b>Dentsu Bedwars</b><small>Minecraft Minigame | 8GB RAM | FR-Paris-02</small></div><span class="badge off" id="badge2">● OFFLINE</span></div>
+<div class="controls">
+<button class="btn-start" onclick="startServer(2)">▶ START</button>
+<button class="btn-stop" onclick="stopServer(2)">■ STOP</button>
+<button class="btn-restart" onclick="restartServer(2)">↻ RESTART</button>
+<button class="btn-console" onclick="toggleConsole(2)">⌨ CONSOLE</button>
+</div>
+<div class="console" id="console2">[Dentsu] Server is offline. Click START to boot.</div>
+<div class="console-input" id="input2"><input type="text" placeholder="Type a command..." onkeydown="if(event.key==='Enter') sendCmd(2,this)"><button onclick="sendCmd(2,this.previousElementSibling)">Send</button></div>
+</div>
 
-                <!-- Tête -->
-                <path d="M70 84 Q57 48 90 35
-                Q110 8 130 35 Q163 50 150 91
-                Q139 112 110 114 Q80 110 70 84"
-                fill="#b96a2d"/>
+<div class="server-box">
+<div class="server-head"><div><b>Dentsu Discord Bot</b><small>NodeJS 20 - Discord.js | 512MB RAM</small></div><span class="badge on" id="badge3">● ONLINE</span></div>
+<div class="controls">
+<button class="btn-start" onclick="startServer(3)">▶ START</button>
+<button class="btn-stop" onclick="stopServer(3)">■ STOP</button>
+<button class="btn-restart" onclick="restartServer(3)">↻ RESTART</button>
+<button class="btn-console" onclick="toggleConsole(3)">⌨ CONSOLE</button>
+</div>
+<div class="console" id="console3">[Bot] Logged in as Dentsu#0001\n[Bot] Ready! Listening for commands.</div>
+<div class="console-input" id="input3"><input type="text" placeholder="Type a command..." onkeydown="if(event.key==='Enter') sendCmd(3,this)"><button onclick="sendCmd(3,this.previousElementSibling)">Send</button></div>
+</div>
 
-                <!-- Yeux -->
-                <ellipse cx="91" cy="73" rx="12" ry="16" fill="white"/>
-                <ellipse cx="129" cy="73" rx="12" ry="16" fill="white"/>
-                <circle cx="94" cy="76" r="5" fill="#18212a"/>
-                <circle cx="126" cy="76" r="5" fill="#18212a"/>
+</main>
 
-                <!-- Bec -->
-                <path d="M99 91 L121 91 L110 107 Z" fill="#e6a43d"/>
+<footer>© 2015 - 2026 Pterodactyl Software</footer>
 
-                <!-- Casque audio -->
-                <path d="M64 78 Q58 20 110 20 Q162 20 156 78"
-                fill="none" stroke="#20252a" stroke-width="9"/>
-                <rect x="57" y="59" width="17" height="42"
-                rx="6" fill="#252a30"/>
-                <rect x="146" y="59" width="17" height="42"
-                rx="6" fill="#252a30"/>
-
-                <!-- Micro -->
-                <path d="M65 94 Q55 125 91 127"
-                fill="none" stroke="#252a30" stroke-width="4"/>
-                <circle cx="94" cy="127" r="4" fill="#252a30"/>
-
-                <!-- Pieds -->
-                <path d="M91 194 L85 214 L75 220 M85 214 L97 220
-                M129 194 L135 214 L145 220 M135 214 L123 220"
-                fill="none" stroke="#a85d24" stroke-width="7"
-                stroke-linecap="round"/>
-            </svg>
-        </div>
-
-        <form id="loginForm">
-
-            <div class="error-message" id="error">
-                Password incorrect. Please try again.
-            </div>
-
-            <div class="form-group">
-                <label for="username">USERNAME OR EMAIL</label>
-                <input type="text" id="username"
-                       autocomplete="username" required>
-            </div>
-
-            <div class="form-group">
-                <label for="password">PASSWORD</label>
-                <input type="password" id="password"
-                       autocomplete="current-password" required>
-            </div>
-
-            <button type="submit">LOGIN</button>
-
-        </form>
-
-        <a href="#" class="forgot" id="forgot">
-            FORGOT PASSWORD?
-        </a>
-
-    </main>
-
-    <footer>
-        © 2015 - 2026 Pterodactyl Software 
-    </footer>
-
-    <script>
-        const form = document.getElementById("loginForm");
-        const error = document.getElementById("error");
-
-        form.addEventListener("submit", function(event) {
-            event.preventDefault();
-
-            const username =
-                document.getElementById("username").value;
-
-            const password =
-                document.getElementById("password").value;
-
-            if (username === "dentsu" &&
-                password === "dentsu242") {
-
-                window.location.href =
-                    "https://iodentsu.pages.dev";
-
-            } else {
-                error.style.display = "block";
-            }
-        });
-
-        document.getElementById("forgot")
-            .addEventListener("click", function(event) {
-                event.preventDefault();
-                error.textContent =
-                    "Please contact the panel administrator.";
-                error.style.display = "block";
-            });
-    </script>
-
+<script>
+const form = document.getElementById("loginForm");
+const error = document.getElementById("error");
+form.addEventListener("submit", function(event){
+  event.preventDefault();
+  const username = document.getElementById("username").value;
+  const password = document.getElementById("password").value;
+  if(username === "dentsu" && password === "dentsu242"){
+    // PLUS DE REDIRECTION - ON AFFICHE LE DASHBOARD
+    document.getElementById("loginCard").classList.add("hidden");
+    document.getElementById("dashCard").classList.remove("hidden");
+    document.getElementById("pageTitle").textContent = "Dentsu Panel";
+  } else {
+    error.style.display = "block";
+  }
+});
+document.getElementById("forgot").addEventListener("click", function(event){
+  event.preventDefault();
+  error.textContent = "Please contact the panel administrator.";
+  error.style.display = "block";
+});
+function logout(){
+  document.getElementById("dashCard").classList.add("hidden");
+  document.getElementById("loginCard").classList.remove("hidden");
+  document.getElementById("pageTitle").textContent = "Login to Continue";
+  document.getElementById("password").value = "";
+}
+function log(id, msg){
+  var c = document.getElementById("console"+id);
+  c.textContent += "\n" + msg;
+  c.scrollTop = c.scrollHeight;
+}
+function setBadge(id, online){
+  var b = document.getElementById("badge"+id);
+  b.textContent = online ? "● ONLINE" : "● OFFLINE";
+  b.className = "badge " + (online ? "on" : "off");
+}
+function startServer(id){ log(id, "[Dentsu] Starting server..."); setTimeout(()=>{ setBadge(id,true); log(id, "[Dentsu] Done! Server is ONLINE"); },1200); }
+function stopServer(id){ setBadge(id,false); log(id, "[Dentsu] Stopping server... Server is OFFLINE"); }
+function restartServer(id){ setBadge(id,false); log(id, "[Dentsu] Restarting..."); setTimeout(()=>{ setBadge(id,true); log(id, "[Dentsu] Restart complete. ONLINE"); },1800); }
+function toggleConsole(id){
+  var c = document.getElementById("console"+id);
+  var inp = document.getElementById("input"+id);
+  var show = c.style.display !== "block";
+  c.style.display = show ? "block" : "none";
+  inp.style.display = show ? "flex" : "none";
+}
+function sendCmd(id, input){
+  if(!input.value.trim()) return;
+  log(id, "> " + input.value);
+  log(id, "[Server] Command executed: " + input.value);
+  input.value = "";
+}
+</script>
 </body>
-</html>
+                                                                                                                                                  </html>

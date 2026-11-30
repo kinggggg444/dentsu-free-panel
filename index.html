@@ -1,71 +1,139 @@
+
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Dentsu Free Panel - Login</title>
-<style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
-body{background:#0b1220;min-height:100vh;display:flex;align-items:center;justify-content:center;color:white;padding:15px}
-.card{background:#141d2e;width:100%;max-width:420px;padding:35px;border-radius:12px;box-shadow:0 20px 50px rgba(0,0,0,.6);border:1px solid #1e293b}
-.logo{text-align:center;font-size:30px;font-weight:900;color:#3b82f6;margin-bottom:5px}
-.logo span{color:white}
-.subtitle{text-align:center;color:#94a3b8;font-size:13px;margin-bottom:25px}
-h2{font-size:18px;margin-bottom:10px}
-label{display:block;font-size:13px;margin:16px 0 6px;color:#cbd5e1}
-input{width:100%;padding:13px;border:1px solid #334155;background:#0f172a;color:white;border-radius:8px;outline:none}
-input:focus{border-color:#3b82f6}
-.btn{width:100%;padding:13px;margin-top:22px;background:#3b82f6;border:none;color:white;font-weight:700;border-radius:8px;cursor:pointer;font-size:15px}
-.btn:hover{background:#2563eb}
-.error{display:none;background:#7f1d1d;color:#fecaca;padding:12px;border-radius:8px;font-size:13px;margin-top:15px;text-align:center;border:1px solid #ef4444}
-.links{margin-top:18px;display:flex;justify-content:space-between;font-size:13px}
-.links a{color:#3b82f6;text-decoration:none}
-.footer{margin-top:25px;font-size:11px;color:#64748b;text-align:center}
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dentsu Panel - Login</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<div class="card">
-<div class="logo">DENTSU<span> FREE PANEL</span></div>
-<div class="subtitle">Pterodactyl Panel - Dentsu Edition</div>
-<h2>Login to your account</h2>
 
-<div id="errorBox" class="error">Password incorrect - Please try again.</div>
+    <h1 class="page-title">Login to Continue</h1>
 
-<label>Username</label>
-<input id="username" type="text" placeholder="Enter your username" autocomplete="off">
+    <main class="login-card">
 
-<label>Password</label>
-<input id="password" type="password" placeholder="Enter your password">
+        <!-- Mascotte oiseau -->
+        <div class="bird">
+            <svg viewBox="0 0 220 230" xmlns="http://www.w3.org/2000/svg">
+                <!-- Corps -->
+                <path d="M48 112 Q35 85 65 77 Q85 68 110 76
+                Q140 65 160 80 Q190 95 173 132
+                L160 190 L140 174 L125 210 L110 185
+                L95 210 L80 174 L60 190 Z"
+                fill="#a85d24"/>
 
-<button class="btn" onclick="login()">LOGIN</button>
+                <!-- Ventre -->
+                <path d="M78 116 Q110 92 142 116
+                L132 180 Q110 194 88 180 Z"
+                fill="#c47a3d"/>
 
-<div class="links">
-<a href="#">Forgot Password?</a>
-<a href="#">Create Account</a>
-</div>
-<div class="footer">© 2026 Dentsu Free Panel - All rights reserved</div>
-</div>
+                <!-- Ailes -->
+                <path d="M48 112 Q15 120 32 174 L63 153 Z"
+                fill="#874719"/>
+                <path d="M172 112 Q205 120 188 174 L157 153 Z"
+                fill="#874719"/>
 
-<script>
-function login(){
-  var user = document.getElementById('username').value.trim();
-  var pass = document.getElementById('password').value;
-  var error = document.getElementById('errorBox');
+                <!-- Tête -->
+                <path d="M70 84 Q57 48 90 35
+                Q110 8 130 35 Q163 50 150 91
+                Q139 112 110 114 Q80 110 70 84"
+                fill="#b96a2d"/>
 
-  if(user === 'dentsu' && pass === 'dentsu242'){
-    // Bon login -> on entre dans iodentsu
-    window.location.href = 'https://iodentsu.pages.dev/';
-  } else {
-    // Tout le reste -> Password incorrect
-    error.style.display = 'block';
-    document.getElementById('password').value = '';
-    document.getElementById('password').focus();
-  }
-}
-// Permet d'entrer avec la touche Entrée
-document.addEventListener('keydown', function(e){
-  if(e.key === 'Enter'){ login(); }
-});
-</script>
+                <!-- Yeux -->
+                <ellipse cx="91" cy="73" rx="12" ry="16" fill="white"/>
+                <ellipse cx="129" cy="73" rx="12" ry="16" fill="white"/>
+                <circle cx="94" cy="76" r="5" fill="#18212a"/>
+                <circle cx="126" cy="76" r="5" fill="#18212a"/>
+
+                <!-- Bec -->
+                <path d="M99 91 L121 91 L110 107 Z" fill="#e6a43d"/>
+
+                <!-- Casque audio -->
+                <path d="M64 78 Q58 20 110 20 Q162 20 156 78"
+                fill="none" stroke="#20252a" stroke-width="9"/>
+                <rect x="57" y="59" width="17" height="42"
+                rx="6" fill="#252a30"/>
+                <rect x="146" y="59" width="17" height="42"
+                rx="6" fill="#252a30"/>
+
+                <!-- Micro -->
+                <path d="M65 94 Q55 125 91 127"
+                fill="none" stroke="#252a30" stroke-width="4"/>
+                <circle cx="94" cy="127" r="4" fill="#252a30"/>
+
+                <!-- Pieds -->
+                <path d="M91 194 L85 214 L75 220 M85 214 L97 220
+                M129 194 L135 214 L145 220 M135 214 L123 220"
+                fill="none" stroke="#a85d24" stroke-width="7"
+                stroke-linecap="round"/>
+            </svg>
+        </div>
+
+        <form id="loginForm">
+
+            <div class="error-message" id="error">
+                Password incorrect. Please try again.
+            </div>
+
+            <div class="form-group">
+                <label for="username">USERNAME OR EMAIL</label>
+                <input type="text" id="username"
+                       autocomplete="username" required>
+            </div>
+
+            <div class="form-group">
+                <label for="password">PASSWORD</label>
+                <input type="password" id="password"
+                       autocomplete="current-password" required>
+            </div>
+
+            <button type="submit">LOGIN</button>
+
+        </form>
+
+        <a href="#" class="forgot" id="forgot">
+            FORGOT PASSWORD?
+        </a>
+
+    </main>
+
+    <footer>
+        © 2026 - Dentsu Panel
+    </footer>
+
+    <script>
+        const form = document.getElementById("loginForm");
+        const error = document.getElementById("error");
+
+        form.addEventListener("submit", function(event) {
+            event.preventDefault();
+
+            const username =
+                document.getElementById("username").value;
+
+            const password =
+                document.getElementById("password").value;
+
+            if (username === "dentsu" &&
+                password === "dentsu242") {
+
+                window.location.href =
+                    "https://iodentsu.pages.dev";
+
+            } else {
+                error.style.display = "block";
+            }
+        });
+
+        document.getElementById("forgot")
+            .addEventListener("click", function(event) {
+                event.preventDefault();
+                error.textContent =
+                    "Please contact the panel administrator.";
+                error.style.display = "block";
+            });
+    </script>
+
 </body>
 </html>

@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dentsu Free Panel - Login</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#0b1220;min-height:100vh;display:flex;align-items:center;justify-content:center;color:white;padding:15px}
+.card{background:#141d2e;width:100%;max-width:420px;padding:35px;border-radius:12px;box-shadow:0 20px 50px rgba(0,0,0,.6);border:1px solid #1e293b}
+.logo{text-align:center;font-size:30px;font-weight:900;color:#3b82f6;margin-bottom:5px}
+.logo span{color:white}
+.subtitle{text-align:center;color:#94a3b8;font-size:13px;margin-bottom:25px}
+h2{font-size:18px;margin-bottom:10px}
+label{display:block;font-size:13px;margin:16px 0 6px;color:#cbd5e1}
+input{width:100%;padding:13px;border:1px solid #334155;background:#0f172a;color:white;border-radius:8px;outline:none}
+input:focus{border-color:#3b82f6}
+.btn{width:100%;padding:13px;margin-top:22px;background:#3b82f6;border:none;color:white;font-weight:700;border-radius:8px;cursor:pointer;font-size:15px}
+.btn:hover{background:#2563eb}
+.error{display:none;background:#7f1d1d;color:#fecaca;padding:12px;border-radius:8px;font-size:13px;margin-top:15px;text-align:center;border:1px solid #ef4444}
+.links{margin-top:18px;display:flex;justify-content:space-between;font-size:13px}
+.links a{color:#3b82f6;text-decoration:none}
+.footer{margin-top:25px;font-size:11px;color:#64748b;text-align:center}
+</style>
+</head>
+<body>
+<div class="card">
+<div class="logo">DENTSU<span> FREE PANEL</span></div>
+<div class="subtitle">Pterodactyl Panel - Dentsu Edition</div>
+<h2>Login to your account</h2>
+
+<div id="errorBox" class="error">Password incorrect - Please try again.</div>
+
+<label>Username</label>
+<input id="username" type="text" placeholder="Enter your username" autocomplete="off">
+
+<label>Password</label>
+<input id="password" type="password" placeholder="Enter your password">
+
+<button class="btn" onclick="login()">LOGIN</button>
+
+<div class="links">
+<a href="#">Forgot Password?</a>
+<a href="#">Create Account</a>
+</div>
+<div class="footer">© 2026 Dentsu Free Panel - All rights reserved</div>
+</div>
+
+<script>
+function login(){
+  var user = document.getElementById('username').value.trim();
+  var pass = document.getElementById('password').value;
+  var error = document.getElementById('errorBox');
+
+  if(user === 'dentsu' && pass === 'dentsu242'){
+    // Bon login -> on entre dans iodentsu
+    window.location.href = 'https://iodentsu.pages.dev/';
+  } else {
+    // Tout le reste -> Password incorrect
+    error.style.display = 'block';
+    document.getElementById('password').value = '';
+    document.getElementById('password').focus();
+  }
+}
+// Permet d'entrer avec la touche Entrée
+document.addEventListener('keydown', function(e){
+  if(e.key === 'Enter'){ login(); }
+});
+</script>
+</body>
+</html>
